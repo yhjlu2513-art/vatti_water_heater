@@ -65,6 +65,13 @@ def _last_reported(
 
 SENSORS: tuple[VattiSensorDescription, ...] = (
     VattiSensorDescription(
+        key="raw_run_state",
+        name="运行状态原始值",
+        icon="mdi:state-machine",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda state, coordinator, device_id: state.get_int("run_state"),
+    ),
+    VattiSensorDescription(
         key="outlet_temp",
         translation_key="outlet_temp",
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
